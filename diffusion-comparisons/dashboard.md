@@ -1,145 +1,46 @@
 # SGLang-Diffusion Nightly Performance Dashboard
 
-*Generated: Dec 03 | Commit: `9fdae42`*
+*Generated: Dec 05 | Commit: `4d2b0ae`*
 
 *Methodology `client-e2e-v1`: client-side latency through each framework's public API, from submit until the output is downloaded; 1 identical client warmup request(s) per case, discarded. First request = the first request after the server reports ready. Server perf dumps are telemetry only.*
 
-*Excluded 1 historical run(s) from baselines and trends because their measurement methodology or warmup count differs. Missing metadata is not treated as matching explicit metadata.*
+*Excluded 29 historical run(s) from baselines and trends because their benchmark ref, measurement methodology or warmup count differs. Missing metadata is not treated as matching explicit metadata.*
 
 ## SGLang-Diffusion Performance
 
 | Model | Risk | Client samples | Server samples | First request (s) | sglang median (s) |
 |-------|------|----------------|----------------|-------------------|---------|
 | Anima-Base-v1.0-Diffusers | ✅ | 3 | 3/3 | 2.50 | **2.35** |
-| flux-3-image-klein-base | ✅ | 3 | 3/3 | 6.75 | **6.72** |
-| flux-3-image-klein | ✅ | 3 | 3/3 | 1.25 | **1.19** |
-| Qwen-Image-2512 | ✅ | 3 | 3/3 | 7.63 | **7.62** |
-| Qwen-Image-Edit-2511 | ✅ | 3 | 3/3 | 13.92 | **13.86** |
-| Z-Image-Turbo | ✅ | 3 | 3/3 | 0.56 | **0.51** |
-| Wan2.2-T2V-A14B-Diffusers | ✅ | 3 | 3/3 | 199.47 | **199.39** |
-| Wan2.2-TI2V-5B-Diffusers | ✅ | 3 | 3/3 | 50.26 | **50.15** |
-| LTX-2.3 | ✅ | 3 | 3/3 | 11.16 | **9.12** |
-| ideogram-4-fp8 | ✅ | 3 | 3/3 | 3.71 | **3.70** |
-| Cosmos3-Super | ✅ | 3 | 3/3 | 118.64 | **117.17** |
-| Wan2.2-I2V-A14B-Diffusers | ✅ | 3 | 3/3 | 193.15 | **193.26** |
-| MiniMax-H3 | ✅ | 3 | 3/3 | 71.51 | **71.80** |
+| flux-3-image-klein-base | ✅ | 3 | 3/3 | 6.80 | **6.77** |
+| flux-3-image-klein | ✅ | 3 | 3/3 | 1.26 | **1.20** |
+| Qwen-Image-2512 | ✅ | 3 | 3/3 | 7.65 | **7.67** |
+| Qwen-Image-Edit-2511 | ✅ | 3 | 3/3 | 13.90 | **13.93** |
+| Z-Image-Turbo | ✅ | 3 | 3/3 | 0.56 | **0.53** |
+| Wan2.2-T2V-A14B-Diffusers | ✅ | 3 | 3/3 | 199.64 | **199.64** |
+| Wan2.2-TI2V-5B-Diffusers | ✅ | 3 | 3/3 | 50.50 | **50.63** |
+| LTX-2.3 | ✅ | 3 | 3/3 | 10.53 | **9.43** |
+| ideogram-4-fp8 | ✅ | 3 | 3/3 | 3.74 | **3.74** |
+| Cosmos3-Super | ✅ | 3 | 3/3 | 118.54 | **118.27** |
+| Wan2.2-I2V-A14B-Diffusers | ✅ | 3 | 3/3 | 193.05 | **193.09** |
+| MiniMax-H3 | ✅ | 3 | 3/3 | 71.59 | **71.98** |
 
 ## SGLang Server-Side Breakdown
 
 | Model | Server total (s) | Text encode (s) | Denoise (s) | Decode (s) | Median denoise step (ms) |
 |-------|------------------|-----------------|--------------|------------|---------------------------|
-| Anima-Base-v1.0-Diffusers | 2.34 | 0.01 | 2.10 | 0.23 | 70.33 |
-| flux-3-image-klein-base | 6.64 | N/A | N/A | N/A | N/A |
-| flux-3-image-klein | 1.11 | N/A | N/A | N/A | N/A |
-| Qwen-Image-2512 | 7.52 | 0.02 | 7.48 | 0.01 | 150.50 |
-| Qwen-Image-Edit-2511 | 13.71 | N/A | 13.50 | 0.02 | 339.65 |
-| Z-Image-Turbo | 0.43 | 0.01 | 0.40 | 0.01 | 50.88 |
-| Wan2.2-T2V-A14B-Diffusers | 199.30 | 0.13 | 197.47 | 1.51 | 4938.92 |
-| Wan2.2-TI2V-5B-Diffusers | 50.08 | 0.02 | 43.82 | 6.21 | 884.65 |
-| LTX-2.3 | 9.06 | 0.40 | 6.86 | 0.58 | 226.91 |
-| ideogram-4-fp8 | 3.55 | 0.13 | 3.39 | 0.03 | 172.53 |
-| Cosmos3-Super | 117.06 | 0.00 | 114.79 | 1.72 | N/A |
-| Wan2.2-I2V-A14B-Diffusers | 193.20 | 0.13 | 189.11 | 1.46 | 4722.49 |
-| MiniMax-H3 | 71.74 | 0.05 | 69.50 | 1.26 | 1406.83 |
-
-### Latency Trend: anima_base_t2i_1024
-
-![Latency Trend anima_base_t2i_1024](https://raw.githubusercontent.com/sgl-project/ci-data-diffusion/main/diffusion-comparisons/charts/latency_anima_base_t2i_1024.png)
-
-
-### Latency Trend: flux3_base_t2i_1024
-
-![Latency Trend flux3_base_t2i_1024](https://raw.githubusercontent.com/sgl-project/ci-data-diffusion/main/diffusion-comparisons/charts/latency_flux3_base_t2i_1024.png)
-
-
-### Latency Trend: flux3_distilled_t2i_1024
-
-![Latency Trend flux3_distilled_t2i_1024](https://raw.githubusercontent.com/sgl-project/ci-data-diffusion/main/diffusion-comparisons/charts/latency_flux3_distilled_t2i_1024.png)
-
-
-### Latency Trend: qwen_image_2512_t2i_1024
-
-![Latency Trend qwen_image_2512_t2i_1024](https://raw.githubusercontent.com/sgl-project/ci-data-diffusion/main/diffusion-comparisons/charts/latency_qwen_image_2512_t2i_1024.png)
-
-
-### Latency Trend: qwen_image_edit_2511
-
-![Latency Trend qwen_image_edit_2511](https://raw.githubusercontent.com/sgl-project/ci-data-diffusion/main/diffusion-comparisons/charts/latency_qwen_image_edit_2511.png)
-
-
-### Latency Trend: zimage_turbo_t2i_1024
-
-![Latency Trend zimage_turbo_t2i_1024](https://raw.githubusercontent.com/sgl-project/ci-data-diffusion/main/diffusion-comparisons/charts/latency_zimage_turbo_t2i_1024.png)
-
-
-### Latency Trend: wan22_t2v_a14b_720p
-
-![Latency Trend wan22_t2v_a14b_720p](https://raw.githubusercontent.com/sgl-project/ci-data-diffusion/main/diffusion-comparisons/charts/latency_wan22_t2v_a14b_720p.png)
-
-
-### Latency Trend: wan22_ti2v_5b_720p
-
-![Latency Trend wan22_ti2v_5b_720p](https://raw.githubusercontent.com/sgl-project/ci-data-diffusion/main/diffusion-comparisons/charts/latency_wan22_ti2v_5b_720p.png)
-
-
-### Latency Trend: ltx2.3_twostage_ti2v_2gpus
-
-![Latency Trend ltx2.3_twostage_ti2v_2gpus](https://raw.githubusercontent.com/sgl-project/ci-data-diffusion/main/diffusion-comparisons/charts/latency_ltx2.3_twostage_ti2v_2gpus.png)
-
-
-### Latency Trend: ideogram4_fp8_t2i_2gpu
-
-![Latency Trend ideogram4_fp8_t2i_2gpu](https://raw.githubusercontent.com/sgl-project/ci-data-diffusion/main/diffusion-comparisons/charts/latency_ideogram4_fp8_t2i_2gpu.png)
-
-
-### Latency Trend: cosmos3_super_t2v_2gpu
-
-![Latency Trend cosmos3_super_t2v_2gpu](https://raw.githubusercontent.com/sgl-project/ci-data-diffusion/main/diffusion-comparisons/charts/latency_cosmos3_super_t2v_2gpu.png)
-
-
-### Latency Trend: wan22_i2v_a14b_720p
-
-![Latency Trend wan22_i2v_a14b_720p](https://raw.githubusercontent.com/sgl-project/ci-data-diffusion/main/diffusion-comparisons/charts/latency_wan22_i2v_a14b_720p.png)
-
-
-### Latency Trend: minimax_h3_t2va_5s
-
-![Latency Trend minimax_h3_t2va_5s](https://raw.githubusercontent.com/sgl-project/ci-data-diffusion/main/diffusion-comparisons/charts/latency_minimax_h3_t2va_5s.png)
-
-
-## SGLang Performance Trend (Last 29 Runs)
-
-| Date | Commit | anima_base_t2i_1024 (s) | flux3_base_t2i_1024 (s) | flux3_distilled_t2i_1024 (s) | qwen_image_2512_t2i_1024 (s) | qwen_image_edit_2511 (s) | zimage_turbo_t2i_1024 (s) | wan22_t2v_a14b_720p (s) | wan22_ti2v_5b_720p (s) | ltx2.3_twostage_ti2v_2gpus (s) | ideogram4_fp8_t2i_2gpu (s) | cosmos3_super_t2v_2gpu (s) | wan22_i2v_a14b_720p (s) | minimax_h3_t2va_5s (s) | Trend |
-|------|--------|---------|---------|---------|---------|---------|---------|---------|---------|---------|---------|---------|---------|---------|-------|
-| Dec 03 | `9fdae42` | 2.35 | 6.72 | 1.19 | 7.62 | 13.86 | 0.51 | 199.39 | 50.15 | 9.12 | 3.70 | 117.17 | 193.26 | 71.80 | :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :arrow_down:  :left_right_arrow:  :arrow_down:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow: |
-| Dec 01 | `cb4d34b` | 2.37 | 6.77 | 1.20 | 7.65 | 13.93 | 0.53 | 199.78 | 53.24 | 9.23 | 3.74 | 118.37 | 193.49 | 72.06 |             |
-| Nov 29 | `7716b0d` | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A |             |
-| Nov 27 | `3169466` | 2.39 | N/A | N/A | 7.64 | 13.89 | 0.53 | 200.83 | 53.37 | 9.14 | 3.74 | 118.18 | 194.47 | 73.49 | :left_right_arrow:    :arrow_down:  :arrow_down:  :arrow_down:  :left_right_arrow:  :left_right_arrow:  :arrow_down:  :left_right_arrow:  :left_right_arrow:  :arrow_down:  :arrow_up: |
-| Nov 27 | `c17042d` | 2.35 | 6.70 | 1.19 | 7.85 | 14.23 | 0.63 | 201.93 | 53.32 | 10.57 | 3.71 | 117.65 | 260.38 | 71.78 | :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :arrow_up:  :arrow_up:  :arrow_up:  :left_right_arrow:  :left_right_arrow:  :arrow_up:  :left_right_arrow:  :left_right_arrow:  :arrow_up:  :arrow_down: |
-| Nov 25 | `0ebfaa3` | 2.38 | 6.72 | 1.19 | 7.63 | 13.88 | 0.52 | 200.93 | 52.79 | 9.08 | 3.71 | 117.13 | 194.46 | 73.27 | :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :arrow_down:  :arrow_down:  :arrow_down:  :left_right_arrow:  :left_right_arrow:  :arrow_down:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow: |
-| Nov 24 | `ac0380c` | 2.38 | 6.72 | 1.19 | 7.85 | 14.23 | 0.63 | 200.61 | 53.18 | 9.47 | 3.71 | 117.20 | 194.47 | 73.23 | :left_right_arrow:    :arrow_up:  :arrow_up:  :arrow_up:  :left_right_arrow:  :left_right_arrow:  :arrow_down:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow: |
-| Nov 21 | `af80e8c` | 2.38 | N/A | N/A | 7.64 | 13.85 | 0.53 | 202.16 | 53.16 | 10.13 | 3.72 | 117.89 | 195.67 | 73.44 | :left_right_arrow:    :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :arrow_up:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow: |
-| Nov 19 | `9667988` | 2.40 | N/A | N/A | 7.68 | 13.91 | 0.53 | 200.56 | 53.34 | 9.65 | 3.74 | 117.92 | 194.48 | 73.46 | :left_right_arrow:    :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow: |
-| Nov 18 | `aa83b03` | 2.37 | N/A | N/A | 7.64 | 13.83 | 0.53 | 200.54 | 52.87 | 9.46 | 3.71 | 117.15 | 194.20 | 73.26 | :left_right_arrow:    :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :arrow_down:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow: |
-| Nov 17 | `b2cc023` | 2.41 | N/A | N/A | 7.67 | 13.90 | 0.54 | 200.75 | 53.34 | 9.75 | 3.74 | 117.85 | 194.58 | 73.50 | :left_right_arrow:    :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :arrow_up:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow: |
-| Nov 15 | `e4c3f00` | 2.38 | N/A | N/A | 7.63 | 13.82 | 0.53 | 200.65 | 52.87 | 9.54 | 3.71 | 117.41 | 194.26 | 73.20 | :left_right_arrow:    :left_right_arrow:  :left_right_arrow:  :arrow_down:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow: |
-| Nov 13 | `1b2870d` | 2.38 | N/A | N/A | 7.64 | 13.89 | 0.58 | 202.45 | 53.20 | 9.54 | 3.72 | 118.01 | 195.61 | 73.52 | :left_right_arrow:    :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :arrow_down:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow: |
-| Nov 11 | `23a45fd` | 2.38 | N/A | N/A | 7.66 | 13.84 | 0.57 | 202.73 | 53.23 | 9.80 | 3.72 | 118.05 | 196.27 | 73.57 | :arrow_down:    :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :arrow_up:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow: |
-| Nov 09 | `7046812` | 2.45 | N/A | N/A | 7.64 | 13.84 | 0.58 | 200.50 | 52.82 | 9.23 | 3.71 | 117.36 | 194.24 | 73.40 | :left_right_arrow:    :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :arrow_down:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow: |
-| Nov 07 | `ba59064` | 2.45 | N/A | N/A | 7.65 | 13.91 | 0.59 | 200.75 | 53.30 | 9.46 | 3.73 | 118.27 | 194.35 | 74.73 | :left_right_arrow:    :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :arrow_down:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow: |
-| Nov 05 | `3fa242f` | 2.48 | N/A | N/A | 7.68 | 13.90 | 0.59 | 200.24 | 53.19 | 10.97 | 3.73 | 118.38 | 193.34 | 74.53 | :left_right_arrow:    :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :arrow_up:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow: |
-| Nov 03 | `99fd010` | 2.45 | N/A | N/A | 7.66 | 13.91 | 0.58 | 200.29 | 53.30 | 9.31 | 3.74 | 118.22 | 194.11 | 74.58 | :left_right_arrow:    :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow: |
-| Nov 01 | `f171859` | 2.44 | N/A | N/A | 7.65 | 13.82 | 0.58 | 200.99 | 53.14 | 9.32 | 3.72 | 117.71 | 194.63 | 74.72 | :left_right_arrow:    :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow: |
-| Oct 31 | `8368f86` | 2.46 | N/A | N/A | 7.66 | 13.90 | 0.58 | 200.28 | 53.28 | 9.34 | 3.74 | 118.10 | 194.15 | 74.69 | :left_right_arrow:    :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :arrow_down:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow: |
-| Oct 29 | `8b6de67` | 2.43 | N/A | N/A | 7.63 | 13.80 | 0.58 | 200.46 | 52.80 | 9.74 | 3.70 | 117.37 | 194.16 | 74.44 | :left_right_arrow:    :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :arrow_down:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow: |
-| Oct 27 | `635430d` | 2.47 | N/A | N/A | 7.66 | 13.92 | 0.59 | 200.07 | 53.21 | 11.85 | 3.72 | 117.96 | 193.54 | 74.52 | :left_right_arrow:    :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :arrow_down:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow: |
-| Oct 27 | `2a7987f` | 2.46 | N/A | N/A | 7.68 | 13.91 | 0.59 | 200.47 | 53.14 | 12.16 | 3.73 | 118.08 | 194.07 | 74.81 | :left_right_arrow:    :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow: |
-| Oct 25 | `a99c7d0` | 2.46 | N/A | N/A | 7.68 | 13.92 | 0.59 | 201.51 | 53.56 | 11.96 | 3.72 | 118.76 | 195.20 | 74.60 | :left_right_arrow:    :arrow_down:  :arrow_down:  :arrow_down:  :left_right_arrow:  :left_right_arrow:  :arrow_up:  :arrow_down:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow: |
-| Oct 23 | `02b9836` | 2.43 | N/A | N/A | 7.87 | 14.22 | 0.68 | 202.65 | 54.06 | 9.86 | 3.81 | 118.59 | 197.76 | 74.55 | :left_right_arrow:    :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :arrow_down:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow: |
-| Oct 21 | `8e3e298` | 2.45 | N/A | N/A | 7.89 | 14.31 | 0.68 | 202.61 | 54.42 | 10.35 | 3.83 | 119.29 | 197.40 | 74.68 | :left_right_arrow:    :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :arrow_down:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow: |
-| Oct 21 | `62cee1b` | 2.47 | N/A | N/A | 8.00 | 14.33 | 0.68 | 202.42 | 54.45 | 11.85 | 3.82 | 119.18 | 196.89 | 74.60 | :left_right_arrow:    :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :arrow_up:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow: |
-| Oct 19 | `62cee1b` | 2.43 | N/A | N/A | 7.86 | 14.23 | 0.68 | 203.61 | 54.01 | 10.59 | 3.80 | 118.43 | 197.66 | 74.49 | :left_right_arrow:    :arrow_down:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :arrow_down:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow: |
-| Oct 17 | `4eb606b` | 2.47 | N/A | N/A | 8.14 | 14.36 | 0.68 | 202.61 | 54.38 | 13.19 | 3.82 | 119.47 | 197.38 | 74.75 | -- |
+| Anima-Base-v1.0-Diffusers | 2.34 | 0.00 | 2.12 | 0.21 | 70.99 |
+| flux-3-image-klein-base | 6.69 | N/A | N/A | N/A | N/A |
+| flux-3-image-klein | 1.12 | N/A | N/A | N/A | N/A |
+| Qwen-Image-2512 | 7.57 | 0.02 | 7.54 | 0.01 | 151.50 |
+| Qwen-Image-Edit-2511 | 13.78 | N/A | 13.57 | 0.02 | 342.11 |
+| Z-Image-Turbo | 0.44 | 0.01 | 0.41 | 0.01 | 51.38 |
+| Wan2.2-T2V-A14B-Diffusers | 199.57 | 0.13 | 197.74 | 1.51 | 4946.68 |
+| Wan2.2-TI2V-5B-Diffusers | 50.57 | 0.02 | 44.25 | 6.27 | 893.35 |
+| LTX-2.3 | 9.34 | 0.40 | 7.14 | 0.57 | 238.12 |
+| ideogram-4-fp8 | 3.59 | 0.13 | 3.43 | 0.03 | 173.88 |
+| Cosmos3-Super | 118.19 | 0.00 | 115.88 | 1.73 | N/A |
+| Wan2.2-I2V-A14B-Diffusers | 193.03 | 0.13 | 189.15 | 1.47 | 4724.29 |
+| MiniMax-H3 | 71.94 | 0.05 | 69.71 | 1.26 | 1411.65 |
 
 ---
 *Generated by `generate_diffusion_dashboard.py` in SGLang nightly CI.*

@@ -2,29 +2,21 @@
   "case_id": "minimax_h3_ref2va_video_audio_2gpu_h100",
   "platform": "h100",
   "num_gpus": 2,
-  "sglang_pr": 51940,
-  "source": "H100 CI generated frames; Qwen3-VL vision tower replicated on every encoder TP rank with the native single-rank numerics (no Transformers rounding)",
-  "sglang_head": "7727039d393e8efc59dd67d8d464cdcaced46472",
   "model": "MiniMaxAI/MiniMax-H3",
   "model_revision": "42ed227ee7df40d41602854ae760620d6eb651fe",
-  "sglang_ci_merge": "b946156b7e303652cfe95bcfeb4f84e4d90cc1a5",
-  "ci_run_id": 44995683944,
-  "ci_job_id": 137126233662,
+  "sglang_pr": 53169,
+  "source": "CI generated frames; the Qwen3-VL text encoder now runs on srt's Qwen3LLMModel, which matches the previous in-tree copy to rounding but not bit for bit",
+  "sglang_head": "9c1ffa56fa20a3a47200c4232d7a9ee95fd00731",
+  "ci_run_id": 47500292483,
+  "ci_job_id": 145612874285,
   "ci_run_attempt": 1,
-  "ci_runner": "h100-novita8-gpu-01",
-  "artifact_id": 14745260088,
+  "ci_runner": "h100-novita8-gpu-67",
+  "artifact_id": 15925639254,
   "artifact_name": "diffusion-failures-base-b-diffusion-test-2-gpu-large-1-1",
-  "artifact_zip_sha256": "8497301bbead52d8fcc69d3715036a36d6ff28df70e58265125ced53324ea9f5",
+  "artifact_zip_sha256": "ffce3b651ee391f872d42f5f11a4fe64f3f88971b99d872221c49576e5883c7f",
   "artifact_source_directory": "request-1/consistency_failures/generated",
   "request_2_identical_file_hashes": true,
-  "previous_gt_revision": "4fe135ff3cb72fca12934948b7a6a26a23e535ff",
-  "superseded_gt_revision": "0641d939d6c9b6dec873a4ec815e618e684bdc87",
-  "previous_failure": {
-    "min_clip_similarity": 0.850106,
-    "min_ssim": 0.702734,
-    "min_psnr": 23.662063,
-    "max_mean_abs_diff": 5.345383
-  },
+  "previous_gt_revision": "79bac3321a409666150c6c59b028d0be9f48ebb8",
   "request": {
     "seed": 42,
     "width": 1344,
@@ -38,14 +30,14 @@
   },
   "frames": {
     "minimax_h3_ref2va_video_audio_2gpu_h100_2gpu_frame_0.png": {
-      "file_sha256": "a28d6be35f6811d0fc657a6171de06bec5a5d02284843627da5e3c64dcc7fa6d"
+      "file_sha256": "56c386219d46799a44acaf8b7f6c33fa2d007a559dca90085c302beaa3794dda"
     },
     "minimax_h3_ref2va_video_audio_2gpu_h100_2gpu_frame_mid.png": {
-      "file_sha256": "2717529836a38966928ed30b67a1fe3d7d27de357f564b21b84e6c115a94af5a"
+      "file_sha256": "dc6834b6c99a970fabad3c2bca8461101098043d1b4a46379216ab0342ccae41"
     },
     "minimax_h3_ref2va_video_audio_2gpu_h100_2gpu_frame_last.png": {
-      "file_sha256": "5e0321dff4b88c96d219a04234b47b4a3582669187a3eea7e32aa20dd96922db"
+      "file_sha256": "598f2363996b6eee27a1605b10b2f6f556c74dbcf04dfd44172fe4ef0bf66874"
     }
   },
-  "scope": "Three decoded video PNGs only. Audio GT and all thresholds unchanged; the audio check passed against the existing audio GT in the same CI job. The superseded revision's frames came from the earlier Transformers-matched tower, which the pull request no longer uses for video."
+  "scope": "Three decoded video PNGs only. Audio GT and all thresholds unchanged. The audio check is gated on the image check, so it was run offline against the existing audio GT: spectral similarity 0.9990, waveform correlation 0.9992 (thresholds 0.95 / 0.9)."
 }

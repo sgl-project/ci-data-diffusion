@@ -5,18 +5,18 @@
   "model": "MiniMaxAI/MiniMax-H3",
   "model_revision": "42ed227ee7df40d41602854ae760620d6eb651fe",
   "sglang_pr": 53169,
-  "source": "CI generated frames; the Qwen3-VL text encoder now runs on srt's Qwen3LLMModel, which matches the previous in-tree copy to rounding but not bit for bit",
-  "sglang_head": "9c1ffa56fa20a3a47200c4232d7a9ee95fd00731",
-  "ci_run_id": 47500292483,
-  "ci_job_id": 145612874285,
+  "source": "CI generated frames on torch 2.15; the Qwen3-VL text encoder runs on srt's Qwen3LLMModel. The base pin refreshed this case for torch 2.15 in a7b0313d; this replaces the PR's earlier pre-torch-2.15 frames",
+  "sglang_head": "d76329d92dceced31b48e818b6ce6b75d877b99a",
+  "ci_run_id": 49601138240,
+  "ci_job_id": 152745516963,
   "ci_run_attempt": 1,
-  "ci_runner": "h100-novita8-gpu-67",
-  "artifact_id": 15925639254,
+  "ci_runner": "h100-novita8-gpu-01",
+  "artifact_id": 16920487493,
   "artifact_name": "diffusion-failures-base-b-diffusion-test-2-gpu-large-1-1",
-  "artifact_zip_sha256": "ffce3b651ee391f872d42f5f11a4fe64f3f88971b99d872221c49576e5883c7f",
+  "artifact_zip_sha256": "316a1c1fd09ec6bb9c8cbb79fad6a5c1983966e21f6121a340df6ed7c3aa6a4e",
   "artifact_source_directory": "request-1/consistency_failures/generated",
   "request_2_identical_file_hashes": true,
-  "previous_gt_revision": "79bac3321a409666150c6c59b028d0be9f48ebb8",
+  "previous_gt_revision": "1536cf0bf7354690ec8c9cb68bbf42a1ce608a67",
   "request": {
     "seed": 42,
     "width": 1344,
@@ -30,14 +30,22 @@
   },
   "frames": {
     "minimax_h3_ref2va_video_audio_2gpu_h100_2gpu_frame_0.png": {
-      "file_sha256": "56c386219d46799a44acaf8b7f6c33fa2d007a559dca90085c302beaa3794dda"
+      "file_sha256": "879964a4c4fe4b1fd078b44461a6ddfd114315cd0adf4b8f4ef25cea0116cfa2"
     },
     "minimax_h3_ref2va_video_audio_2gpu_h100_2gpu_frame_mid.png": {
-      "file_sha256": "dc6834b6c99a970fabad3c2bca8461101098043d1b4a46379216ab0342ccae41"
+      "file_sha256": "d265cf27e7f4934bbe23f73f032cf5e17b5f48875d389ba402932046e89139b9"
     },
     "minimax_h3_ref2va_video_audio_2gpu_h100_2gpu_frame_last.png": {
-      "file_sha256": "598f2363996b6eee27a1605b10b2f6f556c74dbcf04dfd44172fe4ef0bf66874"
+      "file_sha256": "608b33b04b4eef67d1e5690fcb2c8209ff5fd5087f8f0b48eff93ae7138632e3"
     }
   },
-  "scope": "Three decoded video PNGs only. Audio GT and all thresholds unchanged. The audio check is gated on the image check, so it was run offline against the existing audio GT: spectral similarity 0.9990, waveform correlation 0.9992 (thresholds 0.95 / 0.9)."
+  "scope": "Decoded video PNGs only. Audio GT and all thresholds unchanged. The audio check is gated on the image check, so it was run offline against the existing audio GT: spectral similarity 0.9989, waveform correlation 0.9991, RMS difference 0.10 dB (thresholds 0.95 / 0.9 / 2.0 dB).",
+  "cross_check": "sgl-project/sglang#53493 at 504975aa (CI run 49351737917, job 151999292790, artifact 16794448821) produced byte-identical frames and mp4",
+  "superseded_gt_revision": "adb291ac0cdd922195e322571ec3275d00656ca9",
+  "previous_failure": {
+    "min_clip_similarity": 0.931642,
+    "min_ssim": 0.719868,
+    "min_psnr": 26.406348,
+    "max_mean_abs_diff": 3.995316
+  }
 }

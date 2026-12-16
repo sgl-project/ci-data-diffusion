@@ -5,18 +5,18 @@
   "model": "MiniMaxAI/MiniMax-H3",
   "model_revision": "42ed227ee7df40d41602854ae760620d6eb651fe",
   "sglang_pr": 53493,
-  "source": "CI generated frames; the Qwen3-VL text encoder now runs on srt's Qwen3LLMModel, which matches the previous in-tree copy to rounding but not bit for bit",
-  "sglang_head": "1388b0983179566ed5ed8e0438c0c12556ef56ad",
-  "ci_run_id": 47500302194,
-  "ci_job_id": 145612848709,
-  "ci_run_attempt": 1,
-  "ci_runner": "5090-sm5-runner-2",
-  "artifact_id": 15924852535,
+  "source": "CI generated frames on torch 2.15; the Qwen3-VL text encoder runs on srt's Qwen3LLMModel with the in-tree copy removed. The base pin refreshed this case for torch 2.15 in 95261eab; this replaces the PR's earlier pre-torch-2.15 frames",
+  "sglang_head": "504975aad133b294a9775c33bbab9370d66862f0",
+  "ci_run_id": 49351737917,
+  "ci_job_id": 151999288182,
+  "ci_run_attempt": 2,
+  "ci_runner": "5090-sm4-runner-6",
+  "artifact_id": 16792716353,
   "artifact_name": "diffusion-failures-base-b-diffusion-test-1-gpu-small-0-1",
-  "artifact_zip_sha256": "640b0f0965d344963d742d82c7b40a39e2704aa5013e622d4742d35d4881425c",
+  "artifact_zip_sha256": "7451c4dbeb68d12508633a44f0a676a5f6d28ccc87125a501422a8c2be29a6b9",
   "artifact_source_directory": "request-1/consistency_failures/generated",
   "request_2_identical_file_hashes": true,
-  "previous_gt_revision": "79bac3321a409666150c6c59b028d0be9f48ebb8",
+  "previous_gt_revision": "1536cf0bf7354690ec8c9cb68bbf42a1ce608a67",
   "request": {
     "prompt": "A cat walking on a sunny beach, gentle waves, soft camera pan.",
     "task": "t2va",
@@ -45,14 +45,21 @@
   },
   "frames": {
     "minimax_h3_t2va_consumer_budget_1gpu_5090_1gpu_frame_0.png": {
-      "file_sha256": "c10bd83635224651c0bc18f8f3813cee2a303680ed8fa7695e87a8ddad982cb3"
+      "file_sha256": "96a71e8e280f127a8f2e0ec06293d655dbca30eaf9f9d36d33e324205c71b419"
     },
     "minimax_h3_t2va_consumer_budget_1gpu_5090_1gpu_frame_mid.png": {
-      "file_sha256": "c75c957e29d41408bcdab5c1b0df766eec14c0ac51c99924fe2a3ea5175998ba"
+      "file_sha256": "0e20625fff9dd0bef6ec5228c047c57b3d74857aff0d9ad63e04e3ede2636adc"
     },
     "minimax_h3_t2va_consumer_budget_1gpu_5090_1gpu_frame_last.png": {
-      "file_sha256": "5739696b16acf9f520b407c765d0d699915ea38fe928141d4dbe913f85e34fed"
+      "file_sha256": "89cc7026d2ce2edf1731bb1565e84e9f70479dafa02778c8193d9937649eb4a0"
     }
   },
-  "scope": "Three decoded video PNGs only. Audio GT and all thresholds unchanged. The audio check is gated on the image check, so it was run offline against the existing audio GT: spectral similarity 0.9901, waveform correlation 0.9674, RMS difference 0.74 dB (thresholds 0.95 / 0.9 / 2.0 dB)."
+  "scope": "Decoded video PNGs only. Audio GT and all thresholds unchanged. The audio check is gated on the image check, so it was run offline against the existing audio GT: spectral similarity 0.9868, waveform correlation 0.9552, RMS difference 0.90 dB (thresholds 0.95 / 0.9 / 2.0 dB).",
+  "superseded_gt_revision": "259fe30fd742135db464068fee58b3712ae4573a",
+  "previous_failure": {
+    "min_clip_similarity": 0.975054,
+    "min_ssim": 0.809092,
+    "min_psnr": 24.614999,
+    "max_mean_abs_diff": 7.219617
+  }
 }

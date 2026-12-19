@@ -1,0 +1,548 @@
+{
+  "timestamp": "2026-12-19T14:05:14.334980+00:00",
+  "commit_sha": "fc969a676cf88e76881a5c946bf4f62471d730d4",
+  "benchmark_ref": "main",
+  "run_id": "50496554383",
+  "methodology": "client-e2e-v1",
+  "measurement_repeats": 3,
+  "warmup_requests": 1,
+  "results": [
+    {
+      "case_id": "anima_base_t2i_1024",
+      "framework": "sglang",
+      "model": "circlestone-labs/Anima-Base-v1.0-Diffusers",
+      "task": "text-to-image",
+      "methodology": "client-e2e-v1",
+      "latency_s": 2.366,
+      "latency_samples_s": [
+        2.389,
+        2.366,
+        2.358
+      ],
+      "measurement_count": 3,
+      "first_request_latency_s": 2.68,
+      "warmup_requests": 1,
+      "error": null,
+      "first_request_stage_ms": {
+        "InputValidationStage": 0.08,
+        "TextEncodingStage": 27.468,
+        "AnimaTextConditioningStage": 12.94,
+        "TimestepPreparationStage": 0.301,
+        "LatentPreparationStage": 0.096,
+        "DenoisingStage": 2095.666,
+        "DecodingStage": 230.282
+      },
+      "server_latency_samples_s": [
+        2.376,
+        2.355,
+        2.349
+      ],
+      "server_latency_s": 2.355,
+      "server_stage_medians_ms": {
+        "AnimaTextConditioningStage": 7.245,
+        "DecodingStage": 229.541,
+        "DenoisingStage": 2106.465,
+        "InputValidationStage": 0.037,
+        "LatentPreparationStage": 0.094,
+        "TextEncodingStage": 4.828,
+        "TimestepPreparationStage": 0.333
+      },
+      "median_denoise_step_ms": 70.643
+    },
+    {
+      "case_id": "flux3_base_t2i_1024",
+      "framework": "sglang",
+      "model": "black-forest-labs/flux-3-image-klein-base",
+      "task": "text-to-image",
+      "methodology": "client-e2e-v1",
+      "latency_s": 6.691,
+      "latency_samples_s": [
+        6.775,
+        6.691,
+        6.691
+      ],
+      "measurement_count": 3,
+      "first_request_latency_s": 6.737,
+      "warmup_requests": 1,
+      "error": null,
+      "first_request_stage_ms": {
+        "Flux3ImageTextEncodeStage": 73.41,
+        "Flux3ImageConditionEncodeStage": 0.025,
+        "Flux3ImageDenoiseStage": 6309.219,
+        "Flux3ImageDecodeStage": 266.416
+      },
+      "server_latency_samples_s": [
+        6.694,
+        6.609,
+        6.609
+      ],
+      "server_latency_s": 6.609,
+      "server_stage_medians_ms": {
+        "Flux3ImageConditionEncodeStage": 0.019,
+        "Flux3ImageDecodeStage": 268.704,
+        "Flux3ImageDenoiseStage": 6329.403,
+        "Flux3ImageTextEncodeStage": 3.35
+      }
+    },
+    {
+      "case_id": "flux3_distilled_t2i_1024",
+      "framework": "sglang",
+      "model": "black-forest-labs/flux-3-image-klein",
+      "task": "text-to-image",
+      "methodology": "client-e2e-v1",
+      "latency_s": 1.183,
+      "latency_samples_s": [
+        1.182,
+        1.183,
+        1.187
+      ],
+      "measurement_count": 3,
+      "first_request_latency_s": 1.249,
+      "warmup_requests": 1,
+      "error": null,
+      "first_request_stage_ms": {
+        "Flux3ImageTextEncodeStage": 64.05,
+        "Flux3ImageConditionEncodeStage": 0.02,
+        "Flux3ImageDenoiseStage": 956.702,
+        "Flux3ImageDecodeStage": 137.067
+      },
+      "server_latency_samples_s": [
+        1.102,
+        1.105,
+        1.108
+      ],
+      "server_latency_s": 1.105,
+      "server_stage_medians_ms": {
+        "Flux3ImageConditionEncodeStage": 0.015,
+        "Flux3ImageDecodeStage": 132.939,
+        "Flux3ImageDenoiseStage": 963.181,
+        "Flux3ImageTextEncodeStage": 1.96
+      }
+    },
+    {
+      "case_id": "qwen_image_2512_t2i_1024",
+      "framework": "sglang",
+      "model": "Qwen/Qwen-Image-2512",
+      "task": "text-to-image",
+      "methodology": "client-e2e-v1",
+      "latency_s": 7.458,
+      "latency_samples_s": [
+        7.458,
+        7.459,
+        7.446
+      ],
+      "measurement_count": 3,
+      "first_request_latency_s": 7.547,
+      "warmup_requests": 1,
+      "error": null,
+      "first_request_stage_ms": {
+        "InputValidationStage": 0.051,
+        "TextEncodingStage": 23.235,
+        "LatentPreparationStage": 0.123,
+        "TimestepPreparationStage": 0.322,
+        "DenoisingStage": 7303.134,
+        "DecodingStage": 63.634
+      },
+      "server_latency_samples_s": [
+        7.354,
+        7.355,
+        7.342
+      ],
+      "server_latency_s": 7.354,
+      "server_stage_medians_ms": {
+        "DecodingStage": 7.977,
+        "DenoisingStage": 7316.414,
+        "InputValidationStage": 0.039,
+        "LatentPreparationStage": 0.144,
+        "TextEncodingStage": 25.095,
+        "TimestepPreparationStage": 0.418
+      },
+      "median_denoise_step_ms": 147.005
+    },
+    {
+      "case_id": "qwen_image_edit_2511",
+      "framework": "sglang",
+      "model": "Qwen/Qwen-Image-Edit-2511",
+      "task": "image-edit",
+      "methodology": "client-e2e-v1",
+      "latency_s": 13.866,
+      "latency_samples_s": [
+        13.907,
+        13.865,
+        13.866
+      ],
+      "measurement_count": 3,
+      "first_request_latency_s": 13.94,
+      "warmup_requests": 1,
+      "error": null,
+      "first_request_stage_ms": {
+        "InputValidationStage": 33.416,
+        "ImageEncodingStage": 101.134,
+        "ImageVAEEncodingStage": 49.089,
+        "LatentPreparationStage": 0.159,
+        "TimestepPreparationStage": 0.391,
+        "DenoisingStage": 13477.337,
+        "DecodingStage": 18.506
+      },
+      "server_latency_samples_s": [
+        13.758,
+        13.711,
+        13.716
+      ],
+      "server_latency_s": 13.716,
+      "server_stage_medians_ms": {
+        "DecodingStage": 19.345,
+        "DenoisingStage": 13489.374,
+        "ImageEncodingStage": 119.448,
+        "ImageVAEEncodingStage": 6.592,
+        "InputValidationStage": 27.695,
+        "LatentPreparationStage": 0.167,
+        "TimestepPreparationStage": 0.396
+      },
+      "median_denoise_step_ms": 340.069
+    },
+    {
+      "case_id": "zimage_turbo_t2i_1024",
+      "framework": "sglang",
+      "model": "Tongyi-MAI/Z-Image-Turbo",
+      "task": "text-to-image",
+      "methodology": "client-e2e-v1",
+      "latency_s": 0.526,
+      "latency_samples_s": [
+        0.528,
+        0.524,
+        0.526
+      ],
+      "measurement_count": 3,
+      "first_request_latency_s": 0.668,
+      "warmup_requests": 1,
+      "error": null,
+      "first_request_stage_ms": {
+        "InputValidationStage": 0.043,
+        "TextEncodingStage": 61.353,
+        "LatentPreparationStage": 0.091,
+        "TimestepPreparationStage": 0.264,
+        "DenoisingStage": 400.115,
+        "DecodingStage": 10.633
+      },
+      "server_latency_samples_s": [
+        0.435,
+        0.432,
+        0.439
+      ],
+      "server_latency_s": 0.435,
+      "server_stage_medians_ms": {
+        "DecodingStage": 11.684,
+        "DenoisingStage": 405.794,
+        "InputValidationStage": 0.032,
+        "LatentPreparationStage": 0.081,
+        "TextEncodingStage": 12.398,
+        "TimestepPreparationStage": 0.234
+      },
+      "median_denoise_step_ms": 51.193
+    },
+    {
+      "case_id": "wan22_t2v_a14b_720p",
+      "framework": "sglang",
+      "model": "Wan-AI/Wan2.2-T2V-A14B-Diffusers",
+      "task": "text-to-video",
+      "methodology": "client-e2e-v1",
+      "latency_s": 201.931,
+      "latency_samples_s": [
+        201.931,
+        201.259,
+        201.932
+      ],
+      "measurement_count": 3,
+      "first_request_latency_s": 199.848,
+      "warmup_requests": 1,
+      "error": null,
+      "first_request_stage_ms": {
+        "InputValidationStage": 0.051,
+        "TextEncodingStage": 128.281,
+        "LatentPreparationStage": 0.22,
+        "TimestepPreparationStage": 0.29,
+        "DenoisingStage": 197840.384,
+        "DecodingStage": 1556.288
+      },
+      "server_latency_samples_s": [
+        201.833,
+        201.16,
+        201.916
+      ],
+      "server_latency_s": 201.833,
+      "server_stage_medians_ms": {
+        "DecodingStage": 1512.715,
+        "DenoisingStage": 200000.85,
+        "InputValidationStage": 0.054,
+        "LatentPreparationStage": 0.231,
+        "TextEncodingStage": 128.872,
+        "TimestepPreparationStage": 0.302
+      },
+      "median_denoise_step_ms": 4997.378
+    },
+    {
+      "case_id": "wan22_ti2v_5b_720p",
+      "framework": "sglang",
+      "model": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+      "task": "text-image-to-video",
+      "methodology": "client-e2e-v1",
+      "latency_s": 50.363,
+      "latency_samples_s": [
+        50.308,
+        50.376,
+        50.363
+      ],
+      "measurement_count": 3,
+      "first_request_latency_s": 50.267,
+      "warmup_requests": 1,
+      "error": null,
+      "first_request_stage_ms": {
+        "InputValidationStage": 26.371,
+        "TextEncodingStage": 18.371,
+        "LatentPreparationStage": 0.094,
+        "TimestepPreparationStage": 0.182,
+        "DenoisingStage": 43814.135,
+        "DecodingStage": 6246.766
+      },
+      "server_latency_samples_s": [
+        50.28,
+        50.28,
+        50.264
+      ],
+      "server_latency_s": 50.28,
+      "server_stage_medians_ms": {
+        "DecodingStage": 6238.778,
+        "DenoisingStage": 43990.868,
+        "InputValidationStage": 22.188,
+        "LatentPreparationStage": 0.123,
+        "TextEncodingStage": 20.655,
+        "TimestepPreparationStage": 0.259
+      },
+      "median_denoise_step_ms": 887.778
+    },
+    {
+      "case_id": "ltx2.3_twostage_ti2v_2gpus",
+      "framework": "sglang",
+      "model": "Lightricks/LTX-2.3",
+      "task": "text-image-to-video",
+      "methodology": "client-e2e-v1",
+      "latency_s": 10.387,
+      "latency_samples_s": [
+        10.397,
+        10.387,
+        10.065
+      ],
+      "measurement_count": 3,
+      "first_request_latency_s": 16.269,
+      "warmup_requests": 1,
+      "error": null,
+      "first_request_stage_ms": {
+        "InputValidationStage": 20.479,
+        "TextEncodingStage": 403.298,
+        "LTX2TextConnectorStage": 27.665,
+        "LTX2HalveResolutionStage": 0.058,
+        "LTX2LoRASwitchStage": 20.314,
+        "LTX2SigmaPreparationStage": 0.228,
+        "TimestepPreparationStage": 0.246,
+        "LTX2AVLatentPreparationStage": 0.122,
+        "LTX2ImageEncodingStage": 53.107,
+        "LTX2AVDenoisingStage": 8107.828,
+        "LTX2UpsampleStage": 3.904,
+        "ltx2_lora_switch_stage2": 32.609,
+        "ltx2_image_encoding_stage2": 54.26,
+        "LTX2RefinementStage": 6565.991,
+        "LTX2AVDecodingStage": 811.042
+      },
+      "server_latency_samples_s": [
+        10.304,
+        10.276,
+        10.032
+      ],
+      "server_latency_s": 10.276,
+      "server_stage_medians_ms": {
+        "InputValidationStage": 19.497,
+        "LTX2AVDecodingStage": 570.386,
+        "LTX2AVDenoisingStage": 8040.511,
+        "LTX2AVLatentPreparationStage": 0.113,
+        "LTX2HalveResolutionStage": 0.053,
+        "LTX2ImageEncodingStage": 48.393,
+        "LTX2LoRASwitchStage": 19.256,
+        "LTX2RefinementStage": 927.179,
+        "LTX2SigmaPreparationStage": 0.23,
+        "LTX2TextConnectorStage": 27.565,
+        "LTX2UpsampleStage": 2.669,
+        "TextEncodingStage": 400.639,
+        "TimestepPreparationStage": 0.217,
+        "ltx2_image_encoding_stage2": 53.323,
+        "ltx2_lora_switch_stage2": 29.481
+      },
+      "median_denoise_step_ms": 266.838
+    },
+    {
+      "case_id": "ideogram4_fp8_t2i_2gpu",
+      "framework": "sglang",
+      "model": "ideogram-ai/ideogram-4-fp8",
+      "task": "text-to-image",
+      "methodology": "client-e2e-v1",
+      "latency_s": 3.683,
+      "latency_samples_s": [
+        3.683,
+        3.682,
+        3.684
+      ],
+      "measurement_count": 3,
+      "first_request_latency_s": 3.791,
+      "warmup_requests": 1,
+      "error": null,
+      "first_request_stage_ms": {
+        "InputValidationStage": 0.048,
+        "Ideogram4TextEncodingStage": 132.394,
+        "LatentPreparationStage": 0.095,
+        "DenoisingStage": 3397.518,
+        "Ideogram4DecodingStage": 26.841
+      },
+      "server_latency_samples_s": [
+        3.564,
+        3.564,
+        3.565
+      ],
+      "server_latency_s": 3.564,
+      "server_stage_medians_ms": {
+        "DenoisingStage": 3404.732,
+        "Ideogram4DecodingStage": 28.363,
+        "Ideogram4TextEncodingStage": 125.428,
+        "InputValidationStage": 0.035,
+        "LatentPreparationStage": 0.143
+      },
+      "median_denoise_step_ms": 172.915
+    },
+    {
+      "case_id": "cosmos3_super_t2v_2gpu",
+      "framework": "sglang",
+      "model": "nvidia/Cosmos3-Super",
+      "task": "text-to-video",
+      "methodology": "client-e2e-v1",
+      "latency_s": 118.986,
+      "latency_samples_s": [
+        118.955,
+        118.994,
+        118.986
+      ],
+      "measurement_count": 3,
+      "first_request_latency_s": 119.433,
+      "warmup_requests": 1,
+      "error": null,
+      "first_request_stage_ms": {
+        "Cosmos3ImagePreprocessStage": 0.021,
+        "Cosmos3TokenizationStage": 1.784,
+        "Cosmos3LatentPreparationStage": 0.163,
+        "Cosmos3TimestepPreparationStage": 0.441,
+        "Cosmos3DenoisingStage": 116412.412,
+        "Cosmos3DecodingStage": 2188.436
+      },
+      "server_latency_samples_s": [
+        118.848,
+        118.883,
+        118.902
+      ],
+      "server_latency_s": 118.883,
+      "server_stage_medians_ms": {
+        "Cosmos3DecodingStage": 1731.267,
+        "Cosmos3DenoisingStage": 116583.973,
+        "Cosmos3ImagePreprocessStage": 0.04,
+        "Cosmos3LatentPreparationStage": 0.181,
+        "Cosmos3TimestepPreparationStage": 0.744,
+        "Cosmos3TokenizationStage": 2.48
+      }
+    },
+    {
+      "case_id": "wan22_i2v_a14b_720p",
+      "framework": "sglang",
+      "model": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+      "task": "image-to-video",
+      "methodology": "client-e2e-v1",
+      "latency_s": 198.199,
+      "latency_samples_s": [
+        197.907,
+        198.199,
+        198.205
+      ],
+      "measurement_count": 3,
+      "first_request_latency_s": 196.765,
+      "warmup_requests": 1,
+      "error": null,
+      "first_request_stage_ms": {
+        "InputValidationStage": 32.661,
+        "TextEncodingStage": 124.663,
+        "ImageVAEEncodingStage": 2135.12,
+        "LatentPreparationStage": 0.153,
+        "TimestepPreparationStage": 0.283,
+        "DenoisingStage": 192782.486,
+        "DecodingStage": 1473.537
+      },
+      "server_latency_samples_s": [
+        197.801,
+        198.094,
+        198.097
+      ],
+      "server_latency_s": 198.094,
+      "server_stage_medians_ms": {
+        "DecodingStage": 1461.213,
+        "DenoisingStage": 194252.348,
+        "ImageVAEEncodingStage": 2137.266,
+        "InputValidationStage": 32.67,
+        "LatentPreparationStage": 0.19,
+        "TextEncodingStage": 126.818,
+        "TimestepPreparationStage": 0.33
+      },
+      "median_denoise_step_ms": 4852.634
+    },
+    {
+      "case_id": "minimax_h3_t2va_5s",
+      "framework": "sglang",
+      "model": "MiniMaxAI/MiniMax-H3",
+      "task": "text-to-video",
+      "methodology": "client-e2e-v1",
+      "latency_s": 72.25,
+      "latency_samples_s": [
+        72.077,
+        72.381,
+        72.25
+      ],
+      "measurement_count": 3,
+      "first_request_latency_s": 71.503,
+      "warmup_requests": 1,
+      "error": null,
+      "first_request_stage_ms": {
+        "InputValidationStage": 0.045,
+        "MiniMaxH3PartitionAdmissionStage": 0.031,
+        "MiniMaxH3TextEncodingStage": 55.879,
+        "MiniMaxH3VisualEncodingStage": 0.029,
+        "MiniMaxH3AudioEncodingStage": 0.019,
+        "MiniMaxH3LatentPreparationStage": 14.437,
+        "MiniMaxH3TimestepPreparationStage": 0.259,
+        "MiniMaxH3DenoisingStage": 69203.087,
+        "MiniMaxH3DecodingStage": 1263.278
+      },
+      "server_latency_samples_s": [
+        72.008,
+        72.271,
+        72.195
+      ],
+      "server_latency_s": 72.195,
+      "server_stage_medians_ms": {
+        "InputValidationStage": 0.045,
+        "MiniMaxH3AudioEncodingStage": 0.026,
+        "MiniMaxH3DecodingStage": 1256.974,
+        "MiniMaxH3DenoisingStage": 69961.584,
+        "MiniMaxH3LatentPreparationStage": 14.526,
+        "MiniMaxH3PartitionAdmissionStage": 0.049,
+        "MiniMaxH3TextEncodingStage": 54.324,
+        "MiniMaxH3TimestepPreparationStage": 0.271,
+        "MiniMaxH3VisualEncodingStage": 0.036
+      },
+      "median_denoise_step_ms": 1414.954
+    }
+  ]
+}

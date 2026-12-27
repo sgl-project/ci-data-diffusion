@@ -1,54 +1,54 @@
 # SGLang-Diffusion Nightly Performance Dashboard
 
-*Generated: Dec 25 | Commit: `de1b14f`*
+*Generated: Dec 27 | Commit: `72f7dd1`*
 
 *Methodology `client-e2e-v1`: client-side latency through each framework's public API, from submit until the output is downloaded; 1 identical client warmup request(s) per case, discarded. First request = the first request after the server reports ready. Server perf dumps are telemetry only.*
 
-*Excluded 19 historical run(s) from baselines and trends because their benchmark ref, measurement methodology or warmup count differs. Missing metadata is not treated as matching explicit metadata.*
+*Excluded 18 historical run(s) from baselines and trends because their benchmark ref, measurement methodology or warmup count differs. Missing metadata is not treated as matching explicit metadata.*
 
 > [!WARNING]
 > **Performance Regression Detected**
 >
-> - **wan22_t2v_a14b_720p** (sglang): 783.14s vs 4-run median 198.90s (+293.7%)
-> - **wan22_i2v_a14b_720p** (sglang): 766.86s vs 4-run median 195.31s (+292.6%)
-> - **minimax_h3_t2va_5s** (sglang): 428.13s vs 4-run median 71.64s (+497.6%)
+> - **wan22_t2v_a14b_720p** (sglang): 783.37s vs 4-run median 200.42s (+290.9%)
+> - **wan22_i2v_a14b_720p** (sglang): 766.77s vs 4-run median 196.81s (+289.6%)
+> - **minimax_h3_t2va_5s** (sglang): 435.99s vs 4-run median 71.91s (+506.3%)
 
 
 ## SGLang-Diffusion Performance
 
 | Model | Risk | Client samples | Server samples | First request (s) | sglang median (s) |
 |-------|------|----------------|----------------|-------------------|---------|
-| Anima-Base-v1.0-Diffusers | ✅ | 3 | 3/3 | 2.69 | **2.37** |
-| flux-3-image-klein-base | ✅ | 3 | 3/3 | 6.80 | **6.78** |
-| flux-3-image-klein | ✅ | 3 | 3/3 | 1.25 | **1.20** |
-| Qwen-Image-2512 | ✅ | 3 | 3/3 | 7.57 | **7.49** |
-| Qwen-Image-Edit-2511 | ✅ | 3 | 3/3 | 14.02 | **13.98** |
-| Z-Image-Turbo | ✅ | 3 | 3/3 | 0.66 | **0.52** |
-| Wan2.2-T2V-A14B-Diffusers | ⚠️ | 3 | 3/3 | 752.58 | **783.14** |
-| Wan2.2-TI2V-5B-Diffusers | ✅ | 3 | 3/3 | 50.53 | **50.61** |
-| LTX-2.3 | ✅ | 3 | 3/3 | 10.05 | **9.03** |
-| ideogram-4-fp8 | ✅ | 3 | 3/3 | 3.81 | **3.71** |
-| Cosmos3-Super | ✅ | 3 | 3/3 | 119.72 | **119.28** |
-| Wan2.2-I2V-A14B-Diffusers | ⚠️ | 3 | 3/3 | 746.35 | **766.86** |
-| MiniMax-H3 | ⚠️ | 3 | 3/3 | 352.86 | **428.13** |
+| Anima-Base-v1.0-Diffusers | ✅ | 3 | 3/3 | 2.67 | **2.37** |
+| flux-3-image-klein-base | ✅ | 3 | 3/3 | 6.79 | **6.73** |
+| flux-3-image-klein | ✅ | 3 | 3/3 | 1.26 | **1.20** |
+| Qwen-Image-2512 | ✅ | 3 | 3/3 | 7.58 | **7.48** |
+| Qwen-Image-Edit-2511 | ✅ | 3 | 3/3 | 14.03 | **13.97** |
+| Z-Image-Turbo | ✅ | 3 | 3/3 | 0.65 | **0.51** |
+| Wan2.2-T2V-A14B-Diffusers | ⚠️ | 3 | 3/3 | 752.75 | **783.37** |
+| Wan2.2-TI2V-5B-Diffusers | ✅ | 3 | 3/3 | 50.54 | **50.60** |
+| LTX-2.3 | ✅ | 3 | 3/3 | 10.24 | **9.01** |
+| ideogram-4-fp8 | ✅ | 3 | 3/3 | 3.71 | **3.61** |
+| Cosmos3-Super | ✅ | 3 | 3/3 | 119.76 | **119.34** |
+| Wan2.2-I2V-A14B-Diffusers | ⚠️ | 3 | 3/3 | 746.64 | **766.77** |
+| MiniMax-H3 | ⚠️ | 3 | 3/3 | 411.30 | **435.99** |
 
 ## SGLang Server-Side Breakdown
 
 | Model | Server total (s) | Text encode (s) | Denoise (s) | Decode (s) | Median denoise step (ms) |
 |-------|------------------|-----------------|--------------|------------|---------------------------|
-| Anima-Base-v1.0-Diffusers | 2.36 | 0.00 | 2.11 | 0.23 | 70.91 |
-| flux-3-image-klein-base | 6.69 | N/A | N/A | N/A | N/A |
-| flux-3-image-klein | 1.12 | N/A | N/A | N/A | N/A |
-| Qwen-Image-2512 | 7.38 | 0.02 | 7.35 | 0.01 | 147.79 |
-| Qwen-Image-Edit-2511 | 13.83 | N/A | 13.59 | 0.02 | 342.47 |
-| Z-Image-Turbo | 0.42 | 0.01 | 0.39 | 0.02 | 49.90 |
-| Wan2.2-T2V-A14B-Diffusers | 783.12 | 0.13 | 778.55 | 4.24 | 19468.55 |
-| Wan2.2-TI2V-5B-Diffusers | 50.55 | 0.02 | 44.24 | 6.27 | 893.05 |
-| LTX-2.3 | 9.02 | 0.40 | 6.77 | 0.56 | 223.03 |
-| ideogram-4-fp8 | 3.59 | 0.13 | 3.43 | 0.03 | 174.13 |
-| Cosmos3-Super | 119.22 | 0.00 | 116.92 | 1.73 | N/A |
-| Wan2.2-I2V-A14B-Diffusers | 766.80 | 0.13 | 754.69 | 4.16 | 18866.76 |
-| MiniMax-H3 | 428.06 | 0.04 | 417.70 | 4.86 | 8467.57 |
+| Anima-Base-v1.0-Diffusers | 2.36 | 0.00 | 2.12 | 0.23 | 70.94 |
+| flux-3-image-klein-base | 6.65 | N/A | N/A | N/A | N/A |
+| flux-3-image-klein | 1.11 | N/A | N/A | N/A | N/A |
+| Qwen-Image-2512 | 7.38 | 0.02 | 7.34 | 0.01 | 147.62 |
+| Qwen-Image-Edit-2511 | 13.81 | N/A | 13.59 | 0.02 | 342.34 |
+| Z-Image-Turbo | 0.42 | 0.01 | 0.39 | 0.01 | 50.19 |
+| Wan2.2-T2V-A14B-Diffusers | 783.27 | 0.13 | 778.69 | 4.30 | 19469.08 |
+| Wan2.2-TI2V-5B-Diffusers | 50.54 | 0.02 | 44.21 | 6.28 | 892.55 |
+| LTX-2.3 | 8.96 | 0.40 | 6.77 | 0.56 | 225.54 |
+| ideogram-4-fp8 | 3.49 | 0.03 | 3.43 | 0.03 | 174.56 |
+| Cosmos3-Super | 119.26 | 0.00 | 116.95 | 1.73 | N/A |
+| Wan2.2-I2V-A14B-Diffusers | 766.74 | 0.13 | 754.70 | 4.13 | 18867.06 |
+| MiniMax-H3 | 435.96 | 0.04 | 425.55 | 4.79 | 8632.26 |
 
 ### Latency Trend: anima_base_t2i_1024
 
@@ -115,10 +115,11 @@
 ![Latency Trend minimax_h3_t2va_5s](https://raw.githubusercontent.com/sgl-project/ci-data-diffusion/main/diffusion-comparisons/charts/latency_minimax_h3_t2va_5s.png)
 
 
-## SGLang Performance Trend (Last 11 Runs)
+## SGLang Performance Trend (Last 12 Runs)
 
 | Date | Commit | anima_base_t2i_1024 (s) | flux3_base_t2i_1024 (s) | flux3_distilled_t2i_1024 (s) | qwen_image_2512_t2i_1024 (s) | qwen_image_edit_2511 (s) | zimage_turbo_t2i_1024 (s) | wan22_t2v_a14b_720p (s) | wan22_ti2v_5b_720p (s) | ltx2.3_twostage_ti2v_2gpus (s) | ideogram4_fp8_t2i_2gpu (s) | cosmos3_super_t2v_2gpu (s) | wan22_i2v_a14b_720p (s) | minimax_h3_t2va_5s (s) | Trend |
 |------|--------|---------|---------|---------|---------|---------|---------|---------|---------|---------|---------|---------|---------|---------|-------|
+| Dec 27 | `72f7dd1` | 2.37 | 6.73 | 1.20 | 7.48 | 13.97 | 0.51 | 783.37 | 50.60 | 9.01 | 3.61 | 119.34 | 766.77 | 435.99 | :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :arrow_down:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow: |
 | Dec 25 | `de1b14f` | 2.37 | 6.78 | 1.20 | 7.49 | 13.98 | 0.52 | 783.14 | 50.61 | 9.03 | 3.71 | 119.28 | 766.86 | 428.13 | :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :arrow_up:  :left_right_arrow:  :arrow_down:  :left_right_arrow:  :left_right_arrow:  :arrow_up:  :arrow_up: |
 | Dec 23 | `7a3c46d` | 2.39 | 6.75 | 1.19 | 7.49 | 13.96 | 0.52 | 198.91 | 50.63 | 9.83 | 3.71 | 119.13 | 195.42 | 71.56 | :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :arrow_up:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow: |
 | Dec 21 | `ad1c22d` | 2.35 | 6.69 | 1.19 | 7.43 | 13.87 | 0.52 | 198.90 | 50.13 | 9.42 | 3.67 | 117.97 | 195.01 | 71.40 | :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :arrow_down:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow:  :left_right_arrow: |
@@ -135,9 +136,9 @@
 > **Action Required — Performance Alert**
 >
 > The following cases need attention:
-> - wan22_t2v_a14b_720p: SGLang regression +293.7% vs 4-run median (783.14s vs 198.90s)
-> - wan22_i2v_a14b_720p: SGLang regression +292.6% vs 4-run median (766.86s vs 195.31s)
-> - minimax_h3_t2va_5s: SGLang regression +497.6% vs 4-run median (428.13s vs 71.64s)
+> - wan22_t2v_a14b_720p: SGLang regression +290.9% vs 4-run median (783.37s vs 200.42s)
+> - wan22_i2v_a14b_720p: SGLang regression +289.6% vs 4-run median (766.77s vs 196.81s)
+> - minimax_h3_t2va_5s: SGLang regression +506.3% vs 4-run median (435.99s vs 71.91s)
 
 
 ---

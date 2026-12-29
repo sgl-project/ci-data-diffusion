@@ -1,0 +1,71 @@
+{
+  "weights": "sand-ai/MAGI-2 @ 3cd23d8b",
+  "code_sha": "74f837ad3689fcee089470b3113fae33b60730c5",
+  "host": "mi355x-do-168-144-57-29",
+  "gpu": "AMD Instinct MI355X VF",
+  "world_size": 8,
+  "prompt_id": "p1_portrait_speech",
+  "prompt": "Close-up film portrait of a young woman in a warm dimly lit coffee shop speaking calmly to the camera: 'The rain finally stopped outside, let us go for a walk.' Soft jazz piano and quiet cafe ambience in the background, shallow depth of field.",
+  "seed": 42,
+  "steps": 16,
+  "width": 1280,
+  "height": 720,
+  "fps": 25,
+  "num_frames": 126,
+  "arms": {
+    "magi2-bf16-ref": {
+      "total_s": 48.98,
+      "peak_vram_gib": 150.96,
+      "clip": {
+        "mp4_file": "magi2-bf16-ref.mp4",
+        "mp4_bytes": 777011,
+        "encoder": "libx264_crf20",
+        "frames": 126,
+        "duration_s": 5.04
+      },
+      "metrics": {
+        "psnr_db": null,
+        "lpips": 0.0,
+        "pcm_cos": 1.0,
+        "audio_stft_cos": 1.0,
+        "audio_snr_db": null
+      }
+    },
+    "magi2-fp8-balanced": {
+      "total_s": 26.14,
+      "peak_vram_gib": 214.92,
+      "clip": {
+        "mp4_file": "magi2-fp8-balanced.mp4",
+        "mp4_bytes": 745787,
+        "encoder": "libx264_crf20",
+        "frames": 126,
+        "duration_s": 5.04
+      },
+      "metrics": {
+        "psnr_db": 25.61,
+        "lpips": 0.0926,
+        "pcm_cos": 0.9643,
+        "audio_stft_cos": 0.9937,
+        "audio_snr_db": 11.42
+      }
+    },
+    "magi2-a8w4-fast": {
+      "total_s": 21.9,
+      "peak_vram_gib": 79.84,
+      "clip": {
+        "mp4_file": "magi2-a8w4-fast.mp4",
+        "mp4_bytes": 731530,
+        "encoder": "libx264_crf20",
+        "frames": 126,
+        "duration_s": 5.04
+      },
+      "metrics": {
+        "psnr_db": 23.07,
+        "lpips": 0.1452,
+        "pcm_cos": 0.9441,
+        "audio_stft_cos": 0.987,
+        "audio_snr_db": 9.06
+      }
+    }
+  }
+}
